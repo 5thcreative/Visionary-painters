@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visionary Painters LLC — Rochester, NY</title>
+  <meta name="description" content="Rochester NY's most trusted painting professionals. Interior, exterior, decks, fences, garages & barns. Free estimates. Locally owned & insured." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+ 
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"Visionary Painters LLC","description":"Professional painting contractor serving Rochester NY — interior, exterior, deck, fence, garage and barn painting.","telephone":"(585) 555-0100","address":{"@type":"PostalAddress","addressLocality":"Rochester","addressRegion":"NY","addressCountry":"US"},"areaServed":["Rochester","Greece","Pittsford","Penfield","Webster","Fairport","Irondequoit","Henrietta"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"87"}}
+  </script>
+ 
+  <style>
+    /* ─── TOKENS ───────────────────────────────────────── */
+    :root {
+      --bg:        #FAFAF8;
+      --surface:   #FFFFFF;
+      --ink:       #111111;
+      --ink-mid:   #555555;
+      --ink-light: #888888;
+      --rule:      #E4E4E0;
+      --orange:    #F7941D;
+      --orange-dk: #E5850A;
+      --dark:      #161614;
+      --dark-2:    #222220;
+      --serif:     'Playfair Display', Georgia, serif;
+      --sans:      'Inter', system-ui, sans-serif;
+      --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in:   cubic-bezier(0.7, 0, 0.84, 0);
+    }
+ 
+    /* ─── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ 
+    /* ─── UTILITY ────────────────────────────────────────── */
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+    .overline { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); display: flex; align-items: center; gap: 12px; }
+    .overline::before { content: ''; width: 28px; height: 1.5px; background: var(--orange); flex-shrink: 0; }
+ 
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 30px; border-radius: 100px;
+      font-family: var(--sans); font-size: 14px; font-weight: 600;
+      letter-spacing: 0.01em; transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.2s;
+      will-change: transform;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-fill { background: var(--orange); color: #fff; box-shadow: 0 4px 16px rgba(247,148,29,0.32); }
+    .btn-fill:hover { background: var(--orange-dk); box-shadow: 0 8px 24px rgba(247,148,29,0.42); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--rule); }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .btn-ghost-inv { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.3); }
+    .btn-ghost-inv:hover { border-color: rgba(255,255,255,0.7); }
+ 
+    /* Arrow icon inline SVG */
+    .arrow-icon { width: 14px; height: 14px; transition: transform 0.2s var(--ease-out); flex-shrink: 0; }
+    .btn:hover .arrow-icon { transform: translate(3px,-3px); }
+ 
+    /* ─── REVEAL ANIMATION ───────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+    .reveal-d4 { transition-delay: 0.4s; }
+ 
+    /* ─── HEADER ─────────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0;
+      transition: background 0.35s, box-shadow 0.35s;
+    }
+    #nav.scrolled { background: rgba(250,250,248,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--rule); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-logo img { height: 44px; width: auto; }
+    .nav-logo .logo-text { font-family: var(--serif); font-size: 20px; font-weight: 800; color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-link { font-size: 14px; font-weight: 500; color: var(--ink-mid); transition: color 0.15s; }
+    .nav-link:hover { color: var(--ink); }
+    #nav:not(.scrolled) .nav-link { color: rgba(255,255,255,0.75); }
+    #nav:not(.scrolled) .nav-link:hover { color: #fff; }
+    #nav:not(.scrolled) .nav-logo .logo-text { color: #fff; }
+    .nav-phone { font-size: 14px; font-weight: 600; color: var(--orange); display: flex; align-items: center; gap: 6px; transition: opacity 0.15s; }
+    .nav-phone:hover { opacity: 0.8; }
+    #nav:not(.scrolled) .nav-phone { color: rgba(255,255,255,0.9); }
+    .nav-cta { padding: 10px 22px; font-size: 13px; }
+ 
+    /* Hamburger */
+    .nav-ham { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .nav-ham span { width: 22px; height: 1.5px; background: var(--ink); border-radius: 2px; transition: background 0.2s; }
+    #nav:not(.scrolled) .nav-ham span { background: #fff; }
+ 
+    /* Mobile menu */
+    .mob-menu { display: none; position: fixed; inset: 0; background: var(--dark); z-index: 99; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px 40px; gap: 0; }
+    .mob-menu.open { display: flex; }
+    .mob-menu a { font-family: var(--serif); font-size: 36px; font-weight: 700; color: rgba(255,255,255,0.85); padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); width: 100%; transition: color 0.15s; }
+    .mob-menu a:hover { color: #fff; }
+    .mob-menu .mob-cta { margin-top: 32px; font-size: 16px; font-family: var(--sans); }
+    .mob-close { position: absolute; top: 28px; right: 32px; font-size: 28px; color: rgba(255,255,255,0.6); }
+ 
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .hero-left {
+      background: var(--dark);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 140px 64px 80px 80px;
+      position: relative; z-index: 1;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute; top: 0; right: -60px; bottom: 0;
+      width: 120px;
+      background: var(--dark);
+      clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%);
+      z-index: 2;
+    }
+    .hero-right {
+      position: relative; overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.85);
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(22,22,20,0.3) 0%, transparent 60%);
+    }
+ 
+    .hero-overline { color: rgba(255,255,255,0.45); margin-bottom: 28px; }
+    .hero-overline::before { background: var(--orange); }
+ 
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(40px, 4.5vw, 68px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    .hero-h1 em { font-style: italic; color: var(--orange); }
+ 
+    .hero-body {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      max-width: 380px;
+      margin-bottom: 40px;
+    }
+ 
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+ 
+    .hero-trust { display: flex; flex-direction: column; gap: 10px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .trust-row { display: flex; gap: 28px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.55); }
+    .trust-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .trust-dot svg { width: 8px; height: 8px; color: #fff; }
+ 
+    /* Floating call card */
+    .hero-call {
+      position: absolute; bottom: 40px; right: 40px; z-index: 10;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 16px 22px;
+      display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+    .hero-call-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hero-call-icon svg { color: #fff; }
+    .hero-call-body strong { display: block; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .hero-call-body span { font-size: 12px; color: var(--ink-light); }
+ 
+    /* ─── SERVICES ───────────────────────────────────────── */
+    #services { padding: 120px 0; background: var(--bg); }
+    .services-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 72px; }
+    .services-head h2 { font-family: var(--serif); font-size: clamp(34px, 3.5vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+    .services-head p { font-size: 16px; color: var(--ink-mid); line-height: 1.75; max-width: 360px; margin-left: auto; }
+ 
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--rule); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; }
+    .svc-card {
+      background: var(--surface);
+      padding: 44px 36px;
+      display: flex; flex-direction: column; gap: 16px;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .svc-card:hover { background: var(--bg); }
+    .svc-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 3px; height: 0;
+      background: var(--orange);
+      transition: height 0.35s var(--ease-out);
+    }
+    .svc-card:hover::after { height: 100%; }
+ 
+    .svc-icon {
+      width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .svc-icon svg { width: 32px; height: 32px; color: var(--orange); stroke-width: 1.5; }
+ 
+    .svc-card h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.2; }
+    .svc-card p { font-size: 14px; color: var(--ink-mid); line-height: 1.75; flex: 1; }
+    .svc-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--orange); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+    .svc-tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .svc-chip { background: rgba(247,148,29,0.1); color: var(--orange); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; }
+ 
+    /* ─── WORK / GALLERY ──────────────────────────────────── */
+    #work { padding: 0 0 120px; background: var(--bg); }
+    .work-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; padding-top: 0; }
+    .work-head h2 { font-family: var(--serif); font-size: clamp(34px, 3.5vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+    .work-head a { font-size: 14px; font-weight: 600; color: var(--orange); display: flex; align-items: center; gap: 6px; transition: gap 0.2s; white-space: nowrap; }
+    .work-head a:hover { gap: 10px; }
+ 
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 280px 280px;
+      gap: 12px;
+    }
+    .gal-item { border-radius: 14px; overflow: hidden; position: relative; cursor: pointer; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+    .gal-item:hover img { transform: scale(1.06); }
+    .gal-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%); opacity: 0; transition: opacity 0.3s; }
+    .gal-item:hover::after { opacity: 1; }
+    .gal-label { position: absolute; bottom: 16px; left: 16px; color: #fff; z-index: 1; opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s; }
+    .gal-item:hover .gal-label { opacity: 1; transform: none; }
+    .gal-label strong { display: block; font-size: 14px; font-weight: 600; }
+    .gal-label span { font-size: 11px; opacity: 0.75; }
+ 
+    /* Grid layout */
+    .gal-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1; }
+    .gal-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1; }
+    .gal-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1; }
+    .gal-item:nth-child(4) { grid-column: 1 / 4; grid-row: 2; }
+    .gal-item:nth-child(5) { grid-column: 4 / 8; grid-row: 2; }
+    .gal-item:nth-child(6) { grid-column: 8 / 13; grid-row: 2; }
+ 
+    /* ─── WHY ─────────────────────────────────────────────── */
+    #why { background: var(--dark); padding: 100px 0; }
+    .why-head { text-align: center; margin-bottom: 72px; }
+    .why-head .overline { justify-content: center; color: rgba(255,255,255,0.35); }
+    .why-head .overline::before { background: var(--orange); }
+    .why-head h2 { font-family: var(--serif); font-size: clamp(32px, 3.5vw, 50px); font-weight: 800; color: #fff; margin-top: 16px; letter-spacing: -0.02em; line-height: 1.1; }
+ 
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; }
+    .why-item { background: var(--dark); padding: 44px 32px; display: flex; flex-direction: column; gap: 16px; transition: background 0.2s; }
+    .why-item:hover { background: var(--dark-2); }
+    .why-num { font-family: var(--serif); font-size: 56px; font-weight: 900; color: var(--orange); line-height: 1; letter-spacing: -0.04em; }
+    .why-item-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(247,148,29,0.12); display: flex; align-items: center; justify-content: center; }
+    .why-item-icon svg { color: var(--orange); width: 22px; height: 22px; stroke-width: 1.5; }
+    .why-item h3 { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.3; }
+    .why-item p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.75; }
+ 
+    /* ─── REVIEWS ─────────────────────────────────────────── */
+    #reviews { padding: 120px 0; background: var(--bg); }
+    .reviews-head { margin-bottom: 64px; }
+    .reviews-head h2 { font-family: var(--serif); font-size: clamp(34px, 3.5vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-top: 16px; }
+    .reviews-head p { font-size: 16px; color: var(--ink-mid); margin-top: 12px; }
+ 
+    .reviews-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+    .rev-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 18px;
+      padding: 36px 32px;
+      display: flex; flex-direction: column; gap: 20px;
+      transition: box-shadow 0.25s, transform 0.25s var(--ease-out), border-color 0.25s;
+    }
+    .rev-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.07); transform: translateY(-4px); border-color: transparent; }
+ 
+    .rev-stars { display: flex; gap: 2px; }
+    .rev-stars svg { width: 16px; height: 16px; fill: var(--orange); color: var(--orange); }
+    .rev-quote { font-size: 15px; line-height: 1.8; color: var(--ink-mid); position: relative; }
+    .rev-quote::before { content: '\201C'; font-family: var(--serif); font-size: 64px; color: var(--orange); opacity: 0.12; position: absolute; top: -24px; left: -8px; line-height: 1; }
+    .rev-author { display: flex; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid var(--rule); margin-top: auto; }
+    .rev-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; flex-shrink: 0; }
+    .rev-author-info strong { display: block; font-size: 14px; font-weight: 700; }
+    .rev-author-info span { font-size: 12px; color: var(--ink-light); }
+ 
+    /* Avatar colors */
+    .av-a { background: linear-gradient(135deg, #F7941D, #EC008C); }
+    .av-b { background: linear-gradient(135deg, #8B2FC9, #29ABE2); }
+    .av-c { background: linear-gradient(135deg, #22c55e, #16a34a); }
+ 
+    /* ─── CTA / FORM ─────────────────────────────────────── */
+    #cta { background: var(--dark); padding: 120px 0; position: relative; overflow: hidden; }
+    #cta::before { content: ''; position: absolute; top: -200px; right: -200px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(247,148,29,0.08) 0%, transparent 70%); pointer-events: none; }
+ 
+    .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .cta-left .overline { color: rgba(255,255,255,0.35); }
+    .cta-left .overline::before { background: var(--orange); }
+    .cta-left h2 { font-family: var(--serif); font-size: clamp(36px, 4vw, 58px); font-weight: 800; color: #fff; line-height: 1.05; letter-spacing: -0.02em; margin-top: 20px; }
+    .cta-left h2 em { font-style: italic; color: var(--orange); }
+    .cta-left p { font-size: 16px; color: rgba(255,255,255,0.5); line-height: 1.75; margin-top: 20px; max-width: 380px; }
+ 
+    .cta-perks { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
+    .cta-perk { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(255,255,255,0.6); }
+    .cta-perk-check { width: 22px; height: 22px; border-radius: 50%; background: rgba(247,148,29,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cta-perk-check svg { width: 10px; height: 10px; color: var(--orange); }
+ 
+    /* Form */
+    .cta-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 44px; display: flex; flex-direction: column; gap: 16px; }
+    .cta-form-title { font-family: var(--serif); font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .cta-form-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+ 
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+    .fg label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .fg input, .fg select, .fg textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 14px; font-family: var(--sans);
+      color: #fff;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .fg select { color: rgba(255,255,255,0.7); }
+    .fg select option { background: var(--dark); color: #fff; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: var(--orange); background: rgba(255,255,255,0.08); }
+    .fg textarea { resize: vertical; min-height: 100px; }
+    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+ 
+    .form-submit { width: 100%; justify-content: center; padding: 16px; font-size: 15px; border-radius: 12px; margin-top: 4px; }
+    .form-fine { text-align: center; font-size: 12px; color: rgba(255,255,255,0.25); }
+ 
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    #footer { background: #0E0E0C; padding: 48px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; align-items: start; }
+    .footer-brand img { height: 40px; filter: brightness(0) invert(1); opacity: 0.7; margin-bottom: 14px; }
+    .footer-brand .footer-logo-text { font-family: var(--serif); font-size: 17px; font-weight: 700; color: rgba(255,255,255,0.5); margin-bottom: 14px; }
+    .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.3); line-height: 1.7; }
+    .footer-brand a { color: var(--orange); font-size: 15px; font-weight: 600; display: block; margin-top: 10px; }
+ 
+    .footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+    .footer-list { display: flex; flex-direction: column; gap: 8px; }
+    .footer-list a { font-size: 14px; color: rgba(255,255,255,0.45); transition: color 0.15s; }
+    .footer-list a:hover { color: rgba(255,255,255,0.8); }
+ 
+    .footer-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.2); }
+ 
+    /* ─── STICKY MOBILE BAR ──────────────────────────────── */
+    .mob-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; background: rgba(250,250,248,0.95); backdrop-filter: blur(12px); border-top: 1px solid var(--rule); padding: 12px 20px; }
+    .mob-bar-inner { display: flex; gap: 10px; }
+    .mob-bar-inner .btn { flex: 1; justify-content: center; font-size: 14px; padding: 13px 16px; }
+    .mob-bar-call { flex: 0 0 auto; background: var(--bg); border: 1.5px solid var(--rule); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 13px 16px; border-radius: 100px; font-weight: 600; font-size: 14px; gap: 6px; }
+ 
+    /* ─── TOAST ──────────────────────────────────────────── */
+    #toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(12px); background: #111; color: #fff; padding: 14px 24px; border-radius: 100px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 32px rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.3s, transform 0.3s var(--ease-out); z-index: 999; pointer-events: none; white-space: nowrap; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+ 
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 120px 40px 80px; }
+      .hero-left::after { display: none; }
+      .hero-right { height: 360px; }
+      .services-head { grid-template-columns: 1fr; }
+      .services-head p { margin-left: 0; }
+      .cta-grid { grid-template-columns: 1fr; gap: 48px; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .wrap { padding: 0 20px; }
+      .nav-links, .nav-phone { display: none; }
+      .nav-ham { display: flex; }
+      .services-grid { grid-template-columns: 1fr; gap: 0; border-radius: 14px; }
+      .reviews-row { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gal-item { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4/3; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .mob-bar { display: block; }
+      body { padding-bottom: 76px; }
+      .work-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .hero-call { display: none; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .gallery { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .fg-row { grid-template-columns: 1fr; }
+      .hero-btns .btn { width: 100%; justify-content: center; }
+      .cta-form { padding: 28px 20px; }
+    }
+ 
+    /* ─── SCROLLBAR ──────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 6px; }
+  </style>
+</head>
+<body>
+ 
+<!-- ═══ NAVIGATION ═══ -->
+<nav id="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="VisionaryPaintersLogo.png" alt="Visionary Painters LLC"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+        <span class="logo-text" style="display:none;">Visionary Painters</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#work">Gallery</a>
+        <a class="nav-link" href="#reviews">Reviews</a>
+        <a class="nav-link" href="#cta">Contact</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <a class="nav-phone" href="tel:+15855550100">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.1 6.1l1.86-1.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (585) 555-0100
+        </a>
+        <a class="btn btn-fill nav-cta" href="#cta">Free Estimate</a>
+        <button class="nav-ham" id="navHam" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+ 
+<!-- Mobile menu -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose" aria-label="Close menu">✕</button>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#work" onclick="closeMob()">Gallery</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#cta" onclick="closeMob()">Contact</a>
+  <a class="btn btn-fill mob-cta" href="#cta" onclick="closeMob()">Get Free Estimate</a>
+</div>
+ 
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="overline hero-overline reveal">Rochester, New York</div>
+    <h1 class="hero-h1 reveal reveal-d1">
+      We Paint<br>Homes You're<br><em>Proud Of.</em>
+    </h1>
+    <p class="hero-body reveal reveal-d2">Interior and exterior painting, decks, fences, garages, and barns — done with the kind of care you'd expect from someone working on their own home.</p>
+    <div class="hero-btns reveal reveal-d3">
+      <a class="btn btn-fill" href="#cta">
+        Get Free Estimate
+        <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 13 13 1M13 1H5M13 1v8"/></svg>
+      </a>
+      <a class="btn btn-ghost-inv" href="#work">View Recent Work</a>
+    </div>
+    <div class="hero-trust reveal reveal-d4">
+      <div class="trust-row">
+        <div class="trust-item">
+          <div class="trust-dot">
+            <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,4 3,6.5 7,1.5"/></svg>
+          </div>
+          Locally Owned
+        </div>
+        <div class="trust-item">
+          <div class="trust-dot">
+            <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,4 3,6.5 7,1.5"/></svg>
+          </div>
+          Fully Insured
+        </div>
+        <div class="trust-item">
+          <div class="trust-dot">
+            <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,4 3,6.5 7,1.5"/></svg>
+          </div>
+          Free Estimates
+        </div>
+        <div class="trust-item">
+          <div class="trust-dot">
+            <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,4 3,6.5 7,1.5"/></svg>
+          </div>
+          500+ Projects
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img
+      src="https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=1200&q=85"
+      alt="Professional painter working on a Rochester NY home"
+      loading="eager"
+    />
+    <div class="hero-call">
+      <div class="hero-call-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.1 6.1l1.86-1.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div class="hero-call-body">
+        <strong>(585) 555-0100</strong>
+        <span>Call for a same-day quote</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="wrap">
+    <div class="services-head">
+      <div>
+        <div class="overline reveal">What We Do</div>
+        <h2 class="reveal reveal-d1">Every surface.<br>Every project.</h2>
+      </div>
+      <p class="reveal reveal-d2">From a single room refresh to a full home repaint — we handle every detail so you don't have to think about it.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Interior Painting</h3>
+        <p>Walls, ceilings, trim, doors, and full room transformations. We protect your home, keep things clean, and deliver a flawless finish.</p>
+        <div class="svc-tag-list">
+          <span class="svc-chip">Walls &amp; Ceilings</span>
+          <span class="svc-chip">Trim &amp; Doors</span>
+          <span class="svc-chip">Full Rooms</span>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Exterior Painting</h3>
+        <p>Boost curb appeal and protect your home from Rochester's seasons. Premium paints that handle our winters without peeling or fading.</p>
+        <div class="svc-tag-list">
+          <span class="svc-chip">Siding</span>
+          <span class="svc-chip">Shutters</span>
+          <span class="svc-chip">Trim</span>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        </div>
+        <h3>Decks, Fences &amp; Barns</h3>
+        <p>Restore and protect your outdoor spaces and structures. Staining, sealing, and painting built for Rochester's wet, cold climate.</p>
+        <div class="svc-tag-list">
+          <span class="svc-chip">Deck Staining</span>
+          <span class="svc-chip">Fence Painting</span>
+          <span class="svc-chip">Barns &amp; Garages</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ RECENT WORK ═══ -->
+<section id="work">
+  <div class="wrap">
+    <div class="work-head reveal">
+      <div>
+        <div class="overline" style="margin-bottom:14px;">Portfolio</div>
+        <h2>Recent Work</h2>
+      </div>
+      <a href="#cta">
+        Start your project
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 13 13 1M13 1H5M13 1v8"/></svg>
+      </a>
+    </div>
+    <div class="gallery reveal">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Interior painting — living room" loading="lazy" />
+        <div class="gal-label"><strong>Living Room Refresh</strong><span>Interior · Rochester</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" alt="Exterior home painting" loading="lazy" />
+        <div class="gal-label"><strong>Full Home Exterior</strong><span>Pittsford, NY</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63329e2e?w=600&q=80" alt="Colonial home exterior" loading="lazy" />
+        <div class="gal-label"><strong>Colonial Repaint</strong><span>Fairport, NY</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Bedroom interior painting" loading="lazy" />
+        <div class="gal-label"><strong>Master Bedroom</strong><span>Greece, NY</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80" alt="Deck staining" loading="lazy" />
+        <div class="gal-label"><strong>Deck Restoration</strong><span>Webster, NY</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="Fence staining Rochester NY" loading="lazy" />
+        <div class="gal-label"><strong>Fence &amp; Gate Staining</strong><span>Penfield, NY</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ WHY US ═══ -->
+<section id="why">
+  <div class="wrap">
+    <div class="why-head reveal">
+      <div class="overline">Why Choose Us</div>
+      <h2>Why Homeowners<br>Choose Visionary Painters</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-num">15+</div>
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Quality Craftsmanship</h3>
+        <p>Fifteen years of Rochester painting experience. We don't rush — every coat is done right the first time.</p>
+      </div>
+      <div class="why-item reveal reveal-d1">
+        <div class="why-num">100%</div>
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Reliable Communication</h3>
+        <p>You'll always know what's happening, when we're arriving, and exactly what to expect. No guessing games.</p>
+      </div>
+      <div class="why-item reveal reveal-d2">
+        <div class="why-num">★★★★★</div>
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>Clean Job Sites</h3>
+        <p>We treat your home with respect. Drop cloths, careful prep, and full cleanup — every single day on the job.</p>
+      </div>
+      <div class="why-item reveal reveal-d3">
+        <div class="why-num">Free</div>
+        <div class="why-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Fair, Honest Pricing</h3>
+        <p>Detailed estimates, no surprise fees. What we quote is what you pay — and estimates are always free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="reviews-head reveal">
+      <div class="overline">Reviews</div>
+      <h2>What Rochester<br>Homeowners Say</h2>
+      <p>87 five-star reviews across Google, Angi, and HomeAdvisor.</p>
+    </div>
+    <div class="reviews-row">
+      <div class="rev-card reveal">
+        <div class="rev-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="rev-quote">"Visionary Painters completely transformed our home. On time, professional, and the results are stunning. Our neighbors keep asking who did the work."</p>
+        <div class="rev-author">
+          <div class="rev-avatar av-a">S</div>
+          <div class="rev-author-info">
+            <strong>Sarah M.</strong>
+            <span>Interior Painting · Greece, NY</span>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal reveal-d1">
+        <div class="rev-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="rev-quote">"Best painting experience I've had. They prepped everything perfectly, cleaned up every day, and the exterior of our 1970s colonial looks brand new. Worth every penny."</p>
+        <div class="rev-author">
+          <div class="rev-avatar av-b">T</div>
+          <div class="rev-author-info">
+            <strong>Tom &amp; Linda R.</strong>
+            <span>Exterior Painting · Pittsford, NY</span>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal reveal-d2">
+        <div class="rev-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="rev-quote">"Had them do our deck — it was in terrible shape. They sanded, stained, and sealed it and it looks like a completely new deck. I recommend them to everyone on our street."</p>
+        <div class="rev-author">
+          <div class="rev-avatar av-c">M</div>
+          <div class="rev-author-info">
+            <strong>Mike D.</strong>
+            <span>Deck Staining · Webster, NY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ CTA + FORM ═══ -->
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div class="cta-left reveal">
+        <div class="overline">Get In Touch</div>
+        <h2>Ready To<br>Refresh Your<br><em>Home?</em></h2>
+        <p>Tell us about your project and we'll get back to you within 24 hours with a free, no-obligation estimate.</p>
+        <div class="cta-perks">
+          <div class="cta-perk">
+            <div class="cta-perk-check">
+              <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
+            </div>
+            No obligation — ever
+          </div>
+          <div class="cta-perk">
+            <div class="cta-perk-check">
+              <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
+            </div>
+            Response within 24 hours
+          </div>
+          <div class="cta-perk">
+            <div class="cta-perk-check">
+              <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
+            </div>
+            Detailed, transparent pricing
+          </div>
+          <div class="cta-perk">
+            <div class="cta-perk-check">
+              <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
+            </div>
+            Serving Rochester &amp; all surrounding areas
+          </div>
+        </div>
+        <div style="margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.08);">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:12px;">Or call us directly</div>
+          <a href="tel:+15855550100" style="font-family:var(--serif);font-size:32px;font-weight:800;color:#fff;letter-spacing:-0.02em;transition:color 0.15s;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='#fff'">(585) 555-0100</a>
+          <div style="font-size:13px;color:rgba(255,255,255,0.3);margin-top:6px;">Mon–Fri 7am–6pm · Sat 8am–4pm</div>
+        </div>
+      </div>
+      <div class="reveal reveal-d1">
+        <form class="cta-form" id="ctaForm" onsubmit="handleSubmit(event)">
+          <div class="cta-form-title">Request Your Free Estimate</div>
+          <div class="cta-form-sub">No obligation. We'll follow up within 24 hours.</div>
+          <div class="fg-row">
+            <div class="fg">
+              <label>First Name *</label>
+              <input type="text" placeholder="John" required autocomplete="given-name" />
+            </div>
+            <div class="fg">
+              <label>Last Name *</label>
+              <input type="text" placeholder="Smith" required autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="fg">
+            <label>Phone *</label>
+            <input type="tel" placeholder="(585) 000-0000" required autocomplete="tel" inputmode="tel" />
+          </div>
+          <div class="fg">
+            <label>Email *</label>
+            <input type="email" placeholder="john@example.com" required autocomplete="email" inputmode="email" />
+          </div>
+          <div class="fg">
+            <label>Service Needed *</label>
+            <select required>
+              <option value="">Select a service…</option>
+              <option>Interior Painting</option>
+              <option>Exterior Painting</option>
+              <option>Deck Painting &amp; Staining</option>
+              <option>Fence Painting &amp; Staining</option>
+              <option>Garage Painting</option>
+              <option>Barn Painting</option>
+              <option>Multiple Services</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Project Details</label>
+            <textarea placeholder="Tell us about your project — size, timeline, any specifics…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-fill form-submit">
+            Get My Free Estimate
+            <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 13 13 1M13 1H5M13 1v8"/></svg>
+          </button>
+          <p class="form-fine">No spam. Your information is never shared.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ FOOTER ═══ -->
+<footer id="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="VisionaryPaintersLogo.png" alt="Visionary Painters LLC"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+        <div class="footer-logo-text" style="display:none;">Visionary Painters LLC</div>
+        <p>"Our goal is to bring your vision to life." Rochester, NY's trusted painting professionals since 2009.</p>
+        <a href="tel:+15855550100">(585) 555-0100</a>
+        <a href="mailto:info@visionarypainters.com" style="color:rgba(255,255,255,0.4);font-size:13px;font-weight:400;margin-top:4px;">info@visionarypainters.com</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-list">
+          <li><a href="#services">Interior Painting</a></li>
+          <li><a href="#services">Exterior Painting</a></li>
+          <li><a href="#services">Deck Staining</a></li>
+          <li><a href="#services">Fence Painting</a></li>
+          <li><a href="#services">Garage &amp; Barn</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Service Areas</h4>
+        <ul class="footer-list">
+          <li><a href="#cta">Rochester, NY</a></li>
+          <li><a href="#cta">Pittsford · Greece</a></li>
+          <li><a href="#cta">Webster · Penfield</a></li>
+          <li><a href="#cta">Fairport · Brighton</a></li>
+          <li><a href="#cta">Henrietta · Victor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Visionary Painters LLC. All rights reserved. Rochester, NY.</p>
+      <p>Licensed &amp; Insured · Free Estimates · Locally Owned</p>
+    </div>
+  </div>
+</footer>
+ 
+<!-- Mobile sticky bar -->
+<div class="mob-bar">
+  <div class="mob-bar-inner">
+    <a class="mob-bar-call btn" href="tel:+15855550100">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.1 6.1l1.86-1.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call
+    </a>
+    <a class="btn btn-fill" href="#cta">Get Free Estimate</a>
+  </div>
+</div>
+ 
+<!-- Toast -->
+<div id="toast">✓ Estimate request sent — we'll be in touch soon!</div>
+ 
+<script>
+  /* Nav scroll */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 60);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+ 
+  /* Mobile menu */
+  document.getElementById('navHam').onclick = () => { document.getElementById('mobMenu').classList.add('open'); document.body.style.overflow = 'hidden'; };
+  document.getElementById('mobClose').onclick = closeMob;
+  function closeMob() { document.getElementById('mobMenu').classList.remove('open'); document.body.style.overflow = ''; }
+ 
+  /* Reveal on scroll */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+ 
+  /* Form */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Request Received!';
+      btn.style.background = '#22c55e';
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 5000);
+      setTimeout(() => {
+        btn.textContent = 'Get My Free Estimate';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 5000);
+    }, 1000);
+  }
+</script>
+</body>
+</html>
+ 
