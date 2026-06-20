@@ -171,26 +171,6 @@ ul { list-style: none; }
 .hero {
   background: var(--orange);
   padding-top: 68px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -100px; right: -120px;
-  width: 520px; height: 520px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.07);
-  pointer-events: none;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -60px; left: 15%;
-  width: 340px; height: 340px;
-  border-radius: 50%;
-  background: rgba(0,0,0,0.07);
-  pointer-events: none;
 }
 
 .hero-inner {
@@ -515,19 +495,6 @@ ul { list-style: none; }
 ══════════════════════════════════════════════════ */
 .process {
   background: var(--navy);
-  position: relative; overflow: hidden;
-}
-.process::before {
-  content: '';
-  position: absolute; right: -120px; bottom: -100px;
-  width: 500px; height: 500px; border-radius: 50%;
-  background: rgba(255,255,255,0.03); pointer-events: none;
-}
-.process::after {
-  content: '';
-  position: absolute; left: -60px; top: -60px;
-  width: 280px; height: 280px; border-radius: 50%;
-  background: rgba(234,106,10,0.08); pointer-events: none;
 }
 
 .process-steps {
@@ -604,23 +571,8 @@ ul { list-style: none; }
 .estimate-cta {
   background: var(--orange);
   padding: clamp(64px, 8vw, 108px) var(--gutter);
-  position: relative;
-  overflow: hidden;
-}
-.estimate-cta::before {
-  content: '';
-  position: absolute; top: -80px; left: -80px;
-  width: 360px; height: 360px; border-radius: 50%;
-  background: rgba(255,255,255,0.06); pointer-events: none;
-}
-.estimate-cta::after {
-  content: '';
-  position: absolute; bottom: -100px; right: -60px;
-  width: 420px; height: 420px; border-radius: 50%;
-  background: rgba(0,0,0,0.07); pointer-events: none;
 }
 .estimate-cta-inner {
-  position: relative; z-index: 1;
   max-width: var(--max-w);
   margin-inline: auto;
   display: grid;
@@ -943,7 +895,7 @@ ul { list-style: none; }
       </h1>
 
       <p class="hero-sub">
-        Professional painting services with quality results and affordable pricing. Backed by our Sherwin-Williams partnership — premium paint, passed on to you.
+        We paint homes and businesses throughout Monroe County — honest pricing, careful prep work, and Sherwin-Williams products at contractor rates.
       </p>
 
       <div class="hero-actions">
@@ -981,7 +933,7 @@ ul { list-style: none; }
       </div>
       <div class="trust-item-text">
         <strong>Licensed &amp; Insured</strong>
-        <span>Full coverage, zero risk to you</span>
+        <span>NY licensed, fully covered</span>
       </div>
     </div>
 
@@ -992,7 +944,7 @@ ul { list-style: none; }
       </div>
       <div class="trust-item-text">
         <strong>Premium Quality</strong>
-        <span>Exceptional workmanship, every job</span>
+        <span>Careful prep, clean lines, lasting finish</span>
       </div>
     </div>
 
@@ -1003,7 +955,7 @@ ul { list-style: none; }
       </div>
       <div class="trust-item-text">
         <strong>Affordable Pricing</strong>
-        <span>Quality results that fit your budget</span>
+        <span>Contractor rates passed directly to you</span>
       </div>
     </div>
 
@@ -1026,7 +978,7 @@ ul { list-style: none; }
   <div class="container">
     <div class="section-header">
       <h2 class="section-title">Everything your home<br>or business <em>needs.</em></h2>
-      <p class="section-sub">From a single accent wall to a full commercial building — all work done with premium Sherwin-Williams products.</p>
+      <p class="section-sub">Interior, exterior, commercial — properly prepped and painted with Sherwin-Williams products.</p>
     </div>
     <div class="services-grid">
 
@@ -1035,7 +987,7 @@ ul { list-style: none; }
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 19V7a1 1 0 011-1h14a1 1 0 011 1v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M1 19h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="8" y="13" width="6" height="6" stroke="currentColor" stroke-width="1.5"/></svg>
         </div>
         <div class="service-name">Interior Residential</div>
-        <div class="service-desc">Living rooms, bedrooms, kitchens, ceilings — crisp lines and clean edges in every room of your home.</div>
+        <div class="service-desc">Walls, ceilings, trim — taped tight and cut clean in every room.</div>
         <a href="#estimate" class="service-link">Get a free estimate <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
@@ -1044,7 +996,7 @@ ul { list-style: none; }
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 19V10L11 3l9 7v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="13" width="8" height="6" stroke="currentColor" stroke-width="1.5"/></svg>
         </div>
         <div class="service-name">Exterior Residential</div>
-        <div class="service-desc">Rochester winters are tough. We use premium weather-resistant products that protect and look great year after year.</div>
+        <div class="service-desc">Rochester winters are hard on paint. We use exterior Sherwin-Williams products built for the freeze-thaw cycle.</div>
         <a href="#estimate" class="service-link">Get a free estimate <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
@@ -1053,7 +1005,7 @@ ul { list-style: none; }
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 10h10M6 14h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/></svg>
         </div>
         <div class="service-name">Interior Commercial</div>
-        <div class="service-desc">Offices, retail spaces, restaurants, and multi-unit properties. We work around your schedule to minimize disruption.</div>
+        <div class="service-desc">Offices, retail, restaurants, rentals — scheduled around your hours and cleaned up completely when we're done.</div>
         <a href="#estimate" class="service-link">Get a free estimate <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
@@ -1062,7 +1014,7 @@ ul { list-style: none; }
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 18V8L11 3l8 5v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 11h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>
         </div>
         <div class="service-name">Deck Staining</div>
-        <div class="service-desc">Restore and protect your deck with professional staining that enhances the wood and holds up to the elements.</div>
+        <div class="service-desc">Sanded, prepped, and stained properly — so the color holds instead of peeling off two summers later.</div>
         <a href="#estimate" class="service-link">Get a free estimate <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
@@ -1071,7 +1023,7 @@ ul { list-style: none; }
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 18c4-4 10-4 14 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 15c2-3 6-3 8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/><path d="M11 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>
         </div>
         <div class="service-name">Power Washing</div>
-        <div class="service-desc">Prep your surfaces right — driveways, siding, decks, and walkways cleaned before painting for best results.</div>
+        <div class="service-desc">Driveways, siding, decks, walkways — blasted clean before any paint or stain goes on. Good prep is half the job.</div>
         <a href="#estimate" class="service-link">Get a free estimate <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
@@ -1080,7 +1032,7 @@ ul { list-style: none; }
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 8l6 6M14 8l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>
         </div>
         <div class="service-name">Joint Compound &amp; Repairs</div>
-        <div class="service-desc">Holes, cracks, water damage — we patch and prep every surface perfectly before a drop of paint goes on.</div>
+        <div class="service-desc">Holes, cracks, water stains — filled, sanded, and primed flat before any paint goes on.</div>
         <a href="#estimate" class="service-link">Get a free estimate <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
@@ -1156,14 +1108,14 @@ ul { list-style: none; }
   <div class="container">
     <div class="section-header">
       <h2 class="section-title on-dark">Simple from start<br>to <em>finished.</em></h2>
-      <p class="section-sub on-dark">No surprises, no confusion. Here's exactly what working with Visionary Painters looks like.</p>
+      <p class="section-sub on-dark">Here's what working with us looks like.</p>
     </div>
     <div class="process-steps">
       <div class="process-connector" aria-hidden="true"></div>
       <div class="process-step">
         <div class="step-bubble" aria-hidden="true"><span class="step-bubble-num">1</span></div>
         <div class="step-title">Free Walkthrough</div>
-        <div class="step-desc">We visit your home or business, listen to what you want, and give you a clear written estimate — no pressure, no hidden costs.</div>
+        <div class="step-desc">We come by, see what you're working with, and hand you a written estimate before we leave.</div>
       </div>
       <div class="process-step">
         <div class="step-bubble" aria-hidden="true"><span class="step-bubble-num">2</span></div>
@@ -1173,7 +1125,7 @@ ul { list-style: none; }
       <div class="process-step">
         <div class="step-bubble" aria-hidden="true"><span class="step-bubble-num">3</span></div>
         <div class="step-title">Finished &amp; Clean</div>
-        <div class="step-desc">We do a final walkthrough with you. If anything isn't perfect, we fix it on the spot — and leave your space cleaner than we found it.</div>
+        <div class="step-desc">We walk through the finished job with you. Anything that needs a touch-up gets done before we pack up and leave.</div>
       </div>
     </div>
   </div>
@@ -1184,7 +1136,7 @@ ul { list-style: none; }
   <div class="container">
     <div class="section-header">
       <h2 class="section-title">Serving Rochester<br>and <em>surrounding communities.</em></h2>
-      <p class="section-sub">Based in Rochester and proud to serve Monroe County. Not sure if we cover your area? Just call — chances are we do.</p>
+      <p class="section-sub">Based in Rochester, working throughout Monroe County. Not sure if we reach your area? Give us a call.</p>
     </div>
     <div class="areas-grid" role="list" aria-label="Service areas">
       <div class="area-chip" role="listitem"><span class="area-dot" aria-hidden="true"></span>Rochester</div>
@@ -1208,7 +1160,7 @@ ul { list-style: none; }
 
     <div class="estimate-copy">
       <h2 class="estimate-copy-title">Ready to bring your<br><em>vision</em> to life?</h2>
-      <p class="estimate-copy-sub">Your free estimate takes 30 minutes and comes with zero obligation. Just a friendly visit from our team and a clear picture of what's possible.</p>
+      <p class="estimate-copy-sub">We come to you, take a look at the job, and give you a written number before we leave. No commitment required.</p>
 
       <div class="estimate-contact-options">
         <div class="estimate-contact-item">
@@ -1299,7 +1251,7 @@ ul { list-style: none; }
           <span class="btn-text">Request My Free Estimate →</span>
           <span class="btn-spinner" aria-hidden="true"></span>
         </button>
-        <p class="form-note">No spam. No pressure. Just a friendly call from our team.</p>
+        <p class="form-note">We'll call or text back within one business day.</p>
       </form>
     </div>
   </div>
